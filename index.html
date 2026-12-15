@@ -49,7 +49,7 @@ main{padding:28px 0 120px}
 .item{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .art{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2a3170,#121530 70%);position:relative;overflow:hidden}
 .art img.cover{position:absolute;inset:0;max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;object-position:center 15%;filter:none}
-.art img{max-width:74%;max-height:84%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.art img{max-width:88%;max-height:92%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
 .cat{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .cat h3{font-size:24px}.cat span{color:var(--mute);font-size:14px}
 .info{padding:14px;display:grid;gap:8px;flex:1;align-content:start}
@@ -190,13 +190,13 @@ window.NAY = (function () {
     { id: "safe9", cat: "mission", name: "เซฟ 9", m: 0, desc: "ภารกิจเซฟ 9 · ร้านขอรหัสทางแชต TikTok", price: 1800, img: "safe9.png" },
     { id: "skin-safe", cat: "mission", name: "สกินเซฟ", m: 0, desc: "สกินตู้เซฟในเกม · ร้านขอรหัสทางแชต TikTok", price: 700, img: "skin-safe.png" },
     { id: "bundle-safe", cat: "mission", name: "เซฟ 9 + สกินเซฟ", m: 0, desc: "เซฟ 9 พร้อมสกินตู้เซฟ", price: 2500, img: "bundle-safe.png" },
-    { id: "fc-absolute-zero", cat: "mission", name: "Absolute Zero", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-absolute-zero.jpg", cover: 1 },
-    { id: "fc-timely-support", cat: "mission", name: "Timely Support", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 170, img: "fc-timely-support.jpg", cover: 1 },
-    { id: "fc-expert-handler", cat: "mission", name: "Expert Handler - Return", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 250, img: "fc-expert-handler.jpg", cover: 1 },
-    { id: "fc-boss-hunt", cat: "mission", name: "Boss Hunt", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-boss-hunt.jpg", cover: 1 },
-    { id: "fc-lifeline", cat: "mission", name: "Lifeline", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 50, img: "fc-lifeline.jpg", cover: 1 },
-    { id: "fc-final-contact", cat: "mission", name: "Final Contact", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 70, img: "fc-final-contact.jpg", cover: 1 },
-    { id: "fc-thrifty", cat: "mission", name: "Thrifty: Two Sides of One Coin", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-thrifty.jpg", cover: 1 }
+    { id: "fc-absolute-zero", cat: "mission", name: "Absolute Zero", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-absolute-zero.jpg" },
+    { id: "fc-timely-support", cat: "mission", name: "Timely Support", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 170, img: "fc-timely-support.jpg" },
+    { id: "fc-expert-handler", cat: "mission", name: "Expert Handler - Return", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 250, img: "fc-expert-handler.jpg" },
+    { id: "fc-boss-hunt", cat: "mission", name: "Boss Hunt", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-boss-hunt.jpg" },
+    { id: "fc-lifeline", cat: "mission", name: "Lifeline", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 50, img: "fc-lifeline.jpg" },
+    { id: "fc-final-contact", cat: "mission", name: "Final Contact", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 70, img: "fc-final-contact.jpg" },
+    { id: "fc-thrifty", cat: "mission", name: "Thrifty: Two Sides of One Coin", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-thrifty.jpg" }
   ];
   const CATS = [["m", "เติม M", "ทุก 10M แถมฟรี 1M"], ["rank", "ปั๊มแรงค์", "คิดราคาต่อดาว · ร้านขอรหัสทางแชต TikTok"], ["mission", "ภารกิจ", "ร้านขอรหัสทางแชต TikTok"]];
   const $ = (id) => document.getElementById(id);
