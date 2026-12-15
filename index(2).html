@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAYShop</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22NAYShop%20%E2%80%94%20%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%84%E0%B8%AD%E0%B9%80%E0%B8%97%E0%B8%A1%20Delta%20Force%22%2C%22short_name%22%3A%22NAYShop%22%2C%22start_url%22%3A%22https%3A%2F%2Fnayshopth.github.io%2FNAYShop%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fnayshopth.github.io%2FNAYShop%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230b0d1a%22%2C%22theme_color%22%3A%22%230b0d1a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fnayshopth.github.io%2FNAYShop%2Ficon-192.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fnayshopth.github.io%2FNAYShop%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fnayshopth.github.io%2FNAYShop%2Ficon-maskable-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22maskable%22%7D%5D%7D">
+<meta name="theme-color" content="#0b0d1a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NAYShop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d1a;--panel:#151831;--line:#2b3160;--ink:#eceefb;--mute:#a3a8cc;--acc:#a9b0ff;--acc2:#262c5c;--coat:#9197c9;--warm:#e2b48c;--green:#5ce0a0;--red:#ff6b7a;--orange:#ffb347}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,sans-serif;font-weight:700;line-height:1.1;margin:0}
+button,input{font:inherit}button{cursor:pointer}a{color:var(--acc);text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.b-pending{background:#ffb34722;color:var(--orange)}.b-approved{background:#5ce0a022;color:var(--green)}.b-rejected{background:#ff6b7a22;color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.acct{background:#070812;border-bottom:1px solid var(--line)}
+.acct .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px}
+.acct .mini-logo{font:700 18px Kanit,sans-serif}.acct .mini-logo span{color:var(--acc)}
+.acct .spacer{flex:1 1 auto}
+.acct button{height:38px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.acct button:hover{background:var(--acc2)}
+.acct button.primary{background:var(--acc);color:#12143a;border-color:transparent}
+.acct .who{display:inline-flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;border:1px solid var(--line);border-radius:20px;font-size:14px;background:var(--panel)}
+.acct .who .av{width:26px;height:26px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-size:12px}
+.acct .who b{color:var(--warm);font-family:Kanit,sans-serif}
+@media(max-width:520px){.acct button{height:36px;padding:0 11px;font-size:13px}.acct .who{font-size:13px}}
+header{background:radial-gradient(ellipse at 30% 40%,rgba(11,13,26,.2),var(--bg) 75%),repeating-linear-gradient(45deg,transparent 0 22px,rgba(29,79,214,.55) 22px 25px),repeating-linear-gradient(-45deg,transparent 0 22px,rgba(29,79,214,.55) 22px 25px),#05060d;border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;padding-top:28px}
+.brand{display:flex;gap:16px;align-items:center;padding-bottom:24px}
+.face{width:clamp(64px,12vw,100px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--coat);box-shadow:0 0 0 5px rgba(169,176,255,.15);flex:none}
+h1{font-size:clamp(38px,7vw,58px)}h1 span{color:var(--acc)}
+.sub{color:var(--mute);margin:6px 0 0;max-width:44ch}
+.mascot{display:flex;align-items:flex-end;gap:4px}
+.chibi{height:clamp(150px,26vw,230px);display:block;margin-bottom:-1px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.bubble{background:#fff;color:#1b1e3a;font:600 14px/1.3 Kanit,sans-serif;padding:8px 12px;border-radius:14px 14px 14px 4px;margin-bottom:clamp(90px,16vw,150px);white-space:nowrap;box-shadow:0 4px 0 var(--coat)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.steps div{padding:14px 12px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.steps div+div{border-left:1px solid var(--line)}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#12143a;font-family:Kanit}
+@media(max-width:600px){.brand{flex-direction:column;align-items:flex-start;gap:10px}.bubble{display:none}.steps div{flex-direction:column;text-align:center;font-size:13px;gap:6px}}
+main{padding:28px 0 120px}
+.head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.head h2{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.art{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2a3170,#121530 70%);position:relative;overflow:hidden}
+.art img.cover{position:absolute;inset:0;max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;object-position:center 15%;filter:none}
+.art img{max-width:88%;max-height:92%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.cat{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.cat h3{font-size:24px}.cat span{color:var(--mute);font-size:14px}
+.info{padding:14px;display:grid;gap:8px;flex:1;align-content:start}
+.info h3{font-size:19px}.desc{color:var(--mute);font-size:14px;margin:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding:0 14px 14px}
+.price{font:700 22px Kanit,sans-serif;color:var(--warm)}.price small{font-size:14px;color:var(--mute);font-weight:600}
+.add{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:#12143a;font-weight:700}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--acc2);color:var(--ink);font-size:20px;font-weight:700}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,13,26,.96);border-top:1px solid var(--line);padding:12px 0;z-index:5;backdrop-filter:blur(6px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .sum{font-size:15px;color:var(--mute)}.bar .sum b{display:block;font:700 22px Kanit,sans-serif;color:var(--ink)}
+.go{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--acc);color:#12143a;font:700 17px Kanit,sans-serif}
+.go:disabled{background:var(--acc2);color:var(--mute);cursor:not-allowed}
+.sheet{position:fixed;inset:0;background:rgba(5,6,13,.8);display:none;z-index:9;overflow:auto;padding:16px}
+.sheet.on{display:block}
+.box{max-width:560px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:16px}
+.bhead{display:flex;justify-content:space-between;align-items:center}.box h2{font-size:24px}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px}
+.lines{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.lines li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:6px 0}
+.total{display:flex;justify-content:space-between;font:700 22px Kanit,sans-serif}.total span:last-child{color:var(--warm)}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+label input{height:46px;border-radius:10px;border:1px solid var(--line);background:#0a0c1c;color:var(--ink);padding:0 12px;font-size:16px}
+.pay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#0a0c1c;border-radius:14px;padding:14px}
+.qr{width:190px;height:222px;background:#fff;border-radius:10px;display:grid;place-items:center;padding:6px;color:#555;font-size:13px;text-align:center}
+.qr img{max-width:100%;max-height:208px;width:auto;height:auto;object-fit:contain}
+.pay p{margin:0;font-size:14px;color:var(--mute)}.pay strong{color:var(--ink);font-size:16px}
+.req{color:#fe2c55;font-size:14px;margin:0;font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;transition:border-color .2s;background:#0a0c1c}
+.drop:hover,.drop.drag{border-color:var(--acc)}.drop .up{font-size:30px;display:block;margin-bottom:6px}.drop p{margin:0;color:var(--mute);font-size:14px}
+.slip-prev{max-width:180px;border-radius:10px;margin:12px auto 0;border:1px solid var(--line);display:none}.slip-prev.on{display:block}
+.btn-full{min-height:50px;border:0;border-radius:12px;background:var(--acc);color:#12143a;font:700 16px Kanit,sans-serif;width:100%}
+.btn-full:disabled{background:var(--acc2);color:var(--mute);cursor:not-allowed}
+.gate{background:#0a0c1c;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center}.gate a{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--line);background:#080a15;color:var(--mute);font-size:14px;padding:18px 0 100px}
+footer .wrap{display:flex;gap:12px;align-items:center}
+footer img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--coat);flex:none}
+.ov{position:fixed;inset:0;background:var(--bg);display:none;z-index:20;overflow:auto}.ov.on{display:block}
+.ov-top{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);z-index:2}
+.ov-top .wrap{display:flex;align-items:center;gap:12px;height:58px}.ov-top h2{font-size:22px}.ov-top .x{margin-left:auto}
+.ov-body{padding:20px 0 60px}
+.ocard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.ocard .h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.ocard .h .id{font:600 14px Kanit,sans-serif;color:var(--acc)}.ocard .h .dt{color:var(--mute);font-size:13px;margin-left:auto}
+.ocard .it{font-size:14px;color:var(--mute);margin-bottom:8px}
+.ocard .f{display:flex;align-items:center;justify-content:space-between;gap:8px}.ocard .f .t{font:700 18px Kanit,sans-serif;color:var(--warm)}
+.ocard .slip{width:54px;height:54px;border-radius:8px;object-fit:cover;border:1px solid var(--line);cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat .l{font-size:13px;color:var(--mute);font-weight:600}.stat .v{font:700 26px Kanit,sans-serif;margin-top:4px}
+.stat .v.green{color:var(--green)}.stat .v.warm{color:var(--warm)}.stat .v.acc{color:var(--acc)}.stat .v.orange{color:var(--orange)}
+.arow{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.arow .slip{width:60px;height:60px;border-radius:8px;object-fit:cover;border:1px solid var(--line);cursor:pointer;flex:none}
+.arow .meta{flex:1;min-width:140px}.arow .meta b{font-size:15px}.arow .meta .sm{color:var(--mute);font-size:13px}
+.arow .amt{font:700 18px Kanit,sans-serif;color:var(--warm)}
+.arow .act{display:flex;gap:6px;flex-wrap:wrap}.arow .act button{height:38px;padding:0 14px;border-radius:9px;border:0;font-weight:600;font-size:14px}
+.ap{background:#5ce0a022;color:var(--green)}.ap:hover{background:#5ce0a033}.rj{background:#ff6b7a22;color:var(--red)}.rj:hover{background:#ff6b7a33}
+.empty{text-align:center;padding:48px 16px;color:var(--mute)}.empty .e{font-size:40px;opacity:.4;display:block;margin-bottom:10px}
+.mbg{position:fixed;inset:0;background:rgba(4,5,12,.85);display:none;z-index:30;overflow:auto;padding:16px}.mbg.on{display:grid;place-items:center}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;width:100%;max-width:400px;position:relative}
+.mcard h2{font-size:24px;margin-bottom:4px}.mcard .s{color:var(--mute);margin-bottom:18px;font-size:14px}
+.mcard .mx{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mute)}
+.f{display:grid;gap:4px;margin-bottom:14px}.f label{font-size:13px;color:var(--mute);font-weight:600}
+.f input{height:46px;border:1px solid var(--line);border-radius:10px;background:#0a0c1c;color:var(--ink);padding:0 14px;font-size:15px}
+.f .e{color:var(--red);font-size:13px}
+.switch{text-align:center;margin-top:14px;color:var(--mute);font-size:14px}.switch a{cursor:pointer;font-weight:700}
+.lb{position:fixed;inset:0;background:rgba(4,5,12,.9);display:none;z-index:40;place-items:center;padding:16px;cursor:pointer}.lb.on{display:grid}.lb img{max-width:92vw;max-height:88vh;border-radius:12px}
+.setup{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:24px;z-index:99;text-align:center}
+.setup div{max-width:480px}.setup h2{font-size:24px;margin-bottom:10px}.setup p{color:var(--mute)}.setup code{background:var(--panel);padding:2px 6px;border-radius:6px;color:var(--warm)}
+</style>
+</head>
+<body>
+
+<div class="acct"><div class="wrap">
+<div class="mini-logo">NAY<span>Shop</span></div><div class="spacer"></div><div id="acctRight"></div>
+</div></div>
+
+<header><div class="wrap">
+<div class="top">
+<div class="brand"><img class="face" src="mascot-face.jpg" alt="มาสคอต NAYShop">
+<div><h1>NAY<span>Shop</span></h1><p class="sub">ร้านไอเทมในเกม สมัครสมาชิก เลือกของ โอนพร้อมเพย์ แล้วอัปโหลดสลิปบนเว็บ</p></div></div>
+<div class="mascot"><span class="bubble">ส่งสลิปในเว็บได้เลย!</span><img class="chibi" src="mascot-chibi.png" alt=""></div>
+</div>
+<div class="steps"><div><b>1</b>สมัคร & เลือกไอเทม</div><div><b>2</b>โอนผ่านพร้อมเพย์</div><div><b>3</b>อัปโหลดสลิปบนเว็บ</div></div>
+</div></header>
+
+<main class="wrap"><div class="head"><h2>สินค้าทั้งหมด</h2></div><div class="grid" id="grid"></div></main>
+
+<div class="bar"><div class="wrap"><div class="sum"><span id="cnt">ยังไม่มีสินค้าในตะกร้า</span><b id="tot">฿0</b></div><button class="go" id="go" disabled>สั่งซื้อ</button></div></div>
+
+<div class="sheet" id="sheet"><div class="box">
+<div class="bhead"><h2>สรุปคำสั่งซื้อ</h2><button class="x" id="close">✕</button></div>
+<ul class="lines" id="slines"></ul>
+<div class="total"><span>ยอดที่ต้องโอน</span><span id="ctot"></span></div>
+<p class="desc" id="getm"></p>
+<div id="checkoutBody"></div>
+</div></div>
+
+<div class="ov" id="ordersOv"><div class="ov-top"><div class="wrap"><h2>ออเดอร์ของฉัน</h2><button class="x" onclick="NAY.closeOv('ordersOv')">✕</button></div></div><div class="wrap ov-body" id="ordersBody"></div></div>
+<div class="ov" id="adminOv"><div class="ov-top"><div class="wrap"><h2>หลังบ้าน</h2><button class="x" onclick="NAY.closeOv('adminOv')">✕</button></div></div><div class="wrap ov-body" id="adminBody"></div></div>
+
+<div class="mbg" id="authBg"><div class="mcard" id="authCard"></div></div>
+<div class="lb" id="lightbox" onclick="this.classList.remove('on')"><img id="lbImg" src="" alt="สลิป"></div>
+
+<footer><div class="wrap"><img src="mascot-face.jpg" alt=""><span><b style="color:var(--ink)">NAYShop</b> · ร้านจะส่งไอเทมหลังเช็คสลิปเรียบร้อย</span></div></footer>
+
+<script>
+window.NAY_CONFIG = {
+  SUPABASE_URL: "https://nobmpapouglcitlbiqig.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_0jxzjp6N_qAudInLKGmZMA_MUACY7IS",
+  TIKTOK: "@nayofficialth"
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>
+"use strict";
+window.NAY = (function () {
+  const CFG = window.NAY_CONFIG || {};
+  const ready = CFG.SUPABASE_URL && CFG.SUPABASE_URL.indexOf("xxxx") === -1 && CFG.SUPABASE_ANON_KEY && CFG.SUPABASE_ANON_KEY.indexOf("วาง") === -1;
+  if (!ready) {
+    document.body.insertAdjacentHTML("beforeend", '<div class="setup"><div><h2>ยังไม่ได้ตั้งค่า Supabase</h2><p>เปิดไฟล์ <code>config.js</code> แล้วใส่ <code>SUPABASE_URL</code> และ <code>SUPABASE_ANON_KEY</code> จาก Supabase &gt; Project Settings &gt; API ให้เรียบร้อยก่อนครับ</p></div></div>');
+    return {};
+  }
+  const sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  const EMAIL = (u) => u.toLowerCase() + "@nay.local";
+
+  const ITEMS = [
+    { id: "m1", name: "1M", m: 1, desc: "เติมเข้า UID โดยตรง", price: 10, icon: "m" },
+    { id: "m5", name: "5M", m: 5, desc: "เติมเข้า UID โดยตรง", price: 50, icon: "m" },
+    { id: "m10", name: "10M+1M", m: 10, desc: "ซื้อ 10M แถมฟรี 1M", price: 100, icon: "m" },
+    { id: "m20", name: "20M+2M", m: 20, desc: "ซื้อ 20M แถมฟรี 2M", price: 200, icon: "m" },
+    { id: "m50", name: "50M+5M", m: 50, desc: "ซื้อ 50M แถมฟรี 5M", price: 500, icon: "m" },
+    { id: "m100", name: "100M+10M", m: 100, desc: "ซื้อ 100M แถมฟรี 10M", price: 1000, icon: "m" },
+    { id: "rk1", cat: "rank", name: "ปั๊มแรงค์ทั่วไป (OP)", m: 0, unit: "ดาว", desc: "แรงค์ทั่วไป โหมด Operations · ดาวละ 7 บาท", price: 7, img: "rank-normal.png" },
+    { id: "rk2", cat: "rank", name: "ปั๊มแรงค์ DF ขึ้นไป (OP)", m: 0, unit: "ดาว", desc: "แรงค์ Delta Force ขึ้นไป · ดาวละ 15 บาท", price: 15, img: "rank-df.png" },
+    { id: "safe9", cat: "mission", name: "เซฟ 9", m: 0, desc: "ภารกิจเซฟ 9 · ร้านขอรหัสทางแชต TikTok", price: 1800, img: "safe9.png" },
+    { id: "skin-safe", cat: "mission", name: "สกินเซฟ", m: 0, desc: "สกินตู้เซฟในเกม · ร้านขอรหัสทางแชต TikTok", price: 700, img: "skin-safe.png" },
+    { id: "bundle-safe", cat: "mission", name: "เซฟ 9 + สกินเซฟ", m: 0, desc: "เซฟ 9 พร้อมสกินตู้เซฟ", price: 2500, img: "bundle-safe.png" },
+    { id: "fc-absolute-zero", cat: "mission", name: "Absolute Zero", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-absolute-zero.jpg" },
+    { id: "fc-timely-support", cat: "mission", name: "Timely Support", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 170, img: "fc-timely-support.jpg" },
+    { id: "fc-expert-handler", cat: "mission", name: "Expert Handler - Return", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 250, img: "fc-expert-handler.jpg" },
+    { id: "fc-boss-hunt", cat: "mission", name: "Boss Hunt", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-boss-hunt.jpg" },
+    { id: "fc-lifeline", cat: "mission", name: "Lifeline", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 50, img: "fc-lifeline.jpg" },
+    { id: "fc-final-contact", cat: "mission", name: "Final Contact", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 70, img: "fc-final-contact.jpg" },
+    { id: "fc-thrifty", cat: "mission", name: "Thrifty: Two Sides of One Coin", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-thrifty.jpg" }
+  ];
+  const CATS = [["m", "เติม M", "ทุก 10M แถมฟรี 1M"], ["rank", "ปั๊มแรงค์", "คิดราคาต่อดาว · ร้านขอรหัสทางแชต TikTok"], ["mission", "ภารกิจ", "ร้านขอรหัสทางแชต TikTok"]];
+  const $ = (id) => document.getElementById(id);
+  const baht = (n) => "฿" + Number(n).toLocaleString("th-TH");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const dt = (ts) => { const d = new Date(ts); return d.toLocaleDateString("th-TH", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }); };
+  const statusTH = (s) => (s === "pending" ? "รอตรวจสอบ" : s === "approved" ? "สำเร็จ" : "ถูกปฏิเสธ");
+  const find = (id) => ITEMS.find((i) => i.id === id);
+
+  let user = null; // {id, username, role}
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem("nayshop-cart") || "{}") || {}; } catch (e) {}
+  const saveCart = () => { try { localStorage.setItem("nayshop-cart", JSON.stringify(cart)); } catch (e) {} };
+
+  function lines() { return ITEMS.filter((i) => cart[i.id]).map((i) => Object.assign({}, i, { q: cart[i.id] })); }
+  function total() { return lines().reduce((a, l) => a + l.price * l.q, 0); }
+  const mBuy = () => lines().reduce((a, l) => a + l.m * l.q, 0);
+  const mBonus = () => Math.floor(mBuy() / 10);
+  const mText = () => (!mBuy() ? "" : "ได้รับ " + mBuy() + "M" + (mBonus() ? " + แถม " + mBonus() + "M = " + (mBuy() + mBonus()) + "M" : ""));
+
+  function card(it) {
+    const q = cart[it.id] || 0, u = it.unit ? " / " + it.unit : "";
+    const art = it.img ? '<img' + (it.cover ? ' class="cover"' : "") + ' src="' + it.img + '" alt="' + esc(it.name) + '" onerror="this.style.display=\'none\'">' : '<img src="coin-m.png" alt="M" onerror="this.style.display=\'none\'">';
+    return '<article class="item"><div class="art">' + art + '</div><div class="info"><h3>' + esc(it.name) + '</h3><p class="desc">' + esc(it.desc) + '</p></div><div class="row"><span class="price">' + baht(it.price) + "<small>" + u + "</small></span>" +
+      (q ? '<div class="qty"><button data-d="-1" data-id="' + it.id + '">−</button><span>' + q + (it.unit ? " " + it.unit : "") + '</span><button data-d="1" data-id="' + it.id + '">+</button></div>' : '<button class="add" data-d="1" data-id="' + it.id + '">ใส่ตะกร้า</button>') + "</div></article>";
+  }
+  function grid() {
+    $("grid").innerHTML = CATS.map(function (c) {
+      return '<div class="cat"><h3>' + c[1] + "</h3><span>" + c[2] + "</span></div>" + ITEMS.filter((it) => (it.cat || "m") === c[0]).map(card).join("");
+    }).join("");
+  }
+  function bar() { const n = lines().reduce((a, l) => a + l.q, 0); $("cnt").textContent = n ? "ในตะกร้า " + n + " ชิ้น" : "ยังไม่มีสินค้าในตะกร้า"; $("tot").textContent = baht(total()); $("go").disabled = !n; }
+  $("grid").addEventListener("click", function (e) { const b = e.target.closest("button[data-id]"); if (!b) return; const id = b.dataset.id; cart[id] = Math.max(0, (cart[id] || 0) + (+b.dataset.d)); if (!cart[id]) delete cart[id]; saveCart(); grid(); bar(); });
+
+  // ---------- account strip ----------
+  function renderAcct() {
+    const r = $("acctRight");
+    if (!user) { r.innerHTML = '<span style="display:inline-flex;gap:8px"><button onclick="NAY.showAuth(\'login\')">เข้าสู่ระบบ</button><button class="primary" onclick="NAY.showAuth(\'register\')">สมัครสมาชิก</button></span>'; return; }
+    r.innerHTML = '<span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+      (user.role === "admin" ? '<button onclick="NAY.openAdmin()">⚙ หลังบ้าน</button>' : "") +
+      '<button onclick="NAY.openOrders()">🧾 ออเดอร์</button>' +
+      '<span class="who"><span class="av">👤</span><b>' + esc(user.username) + "</b></span>" +
+      '<button onclick="NAY.logout()">ออกจากระบบ</button></span>';
+  }
+
+  // ---------- auth ----------
+  async function loadUser() {
+    const { data } = await sb.auth.getSession();
+    if (!data.session) { user = null; renderAcct(); return; }
+    const uid = data.session.user.id;
+    const { data: prof } = await sb.from("profiles").select("username, role").eq("id", uid).maybeSingle();
+    user = prof ? { id: uid, username: prof.username, role: prof.role } : { id: uid, username: (data.session.user.email || "").split("@")[0], role: "member" };
+    renderAcct();
+  }
+  function showAuth(mode) {
+    const c = $("authCard");
+    const closeBtn = '<button class="mx" onclick="NAY.closeAuth()">✕</button>';
+    if (mode === "login") {
+      c.innerHTML = closeBtn + "<h2>เข้าสู่ระบบ</h2><p class='s'>ใช้บัญชี NAYShop ของคุณ</p>" +
+        "<div class='f'><label>Username</label><input id='au'><span class='e' id='ae'></span></div>" +
+        "<div class='f'><label>รหัสผ่าน</label><input id='ap' type='password'></div>" +
+        "<button class='btn-full' id='asub'>เข้าสู่ระบบ</button><p class='switch'>ยังไม่มีบัญชี? <a onclick=\"NAY.showAuth('register')\">สมัครสมาชิก</a></p>";
+      $("authBg").classList.add("on"); $("asub").onclick = doLogin; $("ap").onkeydown = (e) => { if (e.key === "Enter") doLogin(); };
+    } else {
+      c.innerHTML = closeBtn + "<h2>สมัครสมาชิก</h2><p class='s'>สร้างบัญชีเพื่อสั่งซื้อและส่งสลิป</p>" +
+        "<div class='f'><label>Username</label><input id='au'><span class='e' id='ae'></span></div>" +
+        "<div class='f'><label>รหัสผ่าน (อย่างน้อย 6 ตัว)</label><input id='ap' type='password'></div>" +
+        "<div class='f'><label>ยืนยันรหัสผ่าน</label><input id='ap2' type='password'></div>" +
+        "<button class='btn-full' id='asub'>สมัครสมาชิก</button><p class='switch'>มีบัญชีแล้ว? <a onclick=\"NAY.showAuth('login')\">เข้าสู่ระบบ</a></p>";
+      $("authBg").classList.add("on"); $("asub").onclick = doRegister;
+    }
+  }
+  function err(m) { const e = $("ae"); if (e) { e.textContent = m; } }
+  async function doLogin() {
+    const u = $("au").value.trim(), p = $("ap").value;
+    if (!u || !p) return err("กรอกให้ครบ");
+    $("asub").disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email: EMAIL(u), password: p });
+    $("asub").disabled = false;
+    if (error) return err("Username หรือรหัสผ่านไม่ถูกต้อง");
+    closeAuth(); await loadUser(); if ($("sheet").classList.contains("on")) openSheet();
+  }
+  async function doRegister() {
+    const u = $("au").value.trim(), p = $("ap").value, p2 = $("ap2").value;
+    if (!u || !p || !p2) return err("กรอกให้ครบ");
+    if (u.length < 3) return err("Username อย่างน้อย 3 ตัว");
+    if (!/^[a-zA-Z0-9_.]+$/.test(u)) return err("ใช้ได้เฉพาะ a-z 0-9 _ .");
+    if (p.length < 6) return err("รหัสผ่านอย่างน้อย 6 ตัว");
+    if (p !== p2) return err("รหัสผ่านไม่ตรงกัน");
+    $("asub").disabled = true;
+    const { error } = await sb.auth.signUp({ email: EMAIL(u), password: p, options: { data: { username: u } } });
+    $("asub").disabled = false;
+    if (error) { return err(/registered|exist/i.test(error.message) ? "Username นี้ถูกใช้แล้ว" : error.message); }
+    // auto login (เผื่อ email confirm ปิดอยู่)
+    await sb.auth.signInWithPassword({ email: EMAIL(u), password: p });
+    closeAuth(); await loadUser(); if ($("sheet").classList.contains("on")) openSheet();
+  }
+  function closeAuth() { $("authBg").classList.remove("on"); }
+  async function logout() { await sb.auth.signOut(); user = null; renderAcct(); closeOv("ordersOv"); closeOv("adminOv"); $("sheet").classList.remove("on"); }
+
+  // ---------- checkout ----------
+  let slipFile = null;
+  function openSheet() {
+    $("slines").innerHTML = lines().map((l) => "<li><span>" + esc(l.name) + " × " + l.q + (l.unit ? " " + l.unit : "") + "</span><span>" + baht(l.price * l.q) + "</span></li>").join("");
+    $("ctot").textContent = baht(total()); $("getm").textContent = mText();
+    const body = $("checkoutBody");
+    if (!user) { body.innerHTML = '<div class="gate">กรุณา <a onclick="NAY.showAuth(\'login\')">เข้าสู่ระบบ</a> หรือ <a onclick="NAY.showAuth(\'register\')">สมัครสมาชิก</a> ก่อนสั่งซื้อและส่งสลิป</div>'; $("sheet").classList.add("on"); return; }
+    slipFile = null;
+    body.innerHTML =
+      '<div class="pay"><div class="qr"><img src="qr-pay.png" alt="QR พร้อมเพย์" onerror="this.parentNode.textContent=\'ใส่ไฟล์ qr-pay.png (QR ร้าน)\'"></div><div><p>สแกนจ่ายผ่าน<br><strong>พร้อมเพย์</strong></p><p>ใส่ยอด <b style="color:var(--warm)">' + baht(total()) + '</b> ตอนโอน<br>บนมือถือ: กดค้างที่ QR เพื่อบันทึกรูป</p></div></div>' +
+      '<label>Username TikTok (ไว้ติดต่อกลับ)<input id="tt" placeholder="เช่น @nayxd"></label>' +
+      '<p class="req">* รหัสเข้าเกม ร้านจะขอทางแชต TikTok หลังตรวจสลิป อย่าพิมพ์รหัสผ่านลงในเว็บ</p>' +
+      '<div><p style="font-weight:600;margin:0 0 8px">แนบสลิปโอนเงิน</p><div class="drop" id="drop"><span class="up">⬆️</span><p>ลากรูปสลิปมาวาง หรือกดเพื่อเลือกรูป</p><input type="file" id="file" accept="image/*" style="display:none"><img class="slip-prev" id="prev"></div></div>' +
+      '<p class="req" id="cerr" style="display:none"></p>' +
+      '<button class="btn-full" id="submit" disabled>ยืนยันคำสั่งซื้อ & ส่งสลิป</button>' +
+      '<p class="desc">ร้านจะตรวจสลิปแล้วส่งไอเทมให้ ติดตามสถานะได้ที่ "ออเดอร์"</p>';
+    $("sheet").classList.add("on");
+    const drop = $("drop"), file = $("file");
+    drop.onclick = () => file.click();
+    drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("drag"); };
+    drop.ondragleave = () => drop.classList.remove("drag");
+    drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("drag"); pickSlip(e.dataTransfer.files[0]); };
+    file.onchange = () => pickSlip(file.files[0]);
+    $("tt").oninput = updateSubmit;
+    $("submit").onclick = submitOrder;
+  }
+  function pickSlip(f) {
+    if (!f || !f.type.startsWith("image/")) return;
+    slipFile = f;
+    const rd = new FileReader(); rd.onload = (e) => { const p = $("prev"); p.src = e.target.result; p.classList.add("on"); updateSubmit(); }; rd.readAsDataURL(f);
+  }
+  function updateSubmit() { const b = $("submit"); if (b) b.disabled = !(slipFile && $("tt").value.trim()); }
+  async function submitOrder() {
+    if (!user || !slipFile) return;
+    const tt = $("tt").value.trim(); if (!tt) return;
+    const btn = $("submit"), ce = $("cerr");
+    btn.disabled = true; btn.textContent = "กำลังส่ง..."; ce.style.display = "none";
+    try {
+      const ext = (slipFile.name.split(".").pop() || "jpg").toLowerCase();
+      const path = user.id + "/" + Date.now() + "." + ext;
+      const up = await sb.storage.from("slips").upload(path, slipFile, { contentType: slipFile.type });
+      if (up.error) throw up.error;
+      const pub = sb.storage.from("slips").getPublicUrl(path);
+      const ins = await sb.from("orders").insert({
+        user_id: user.id, username: user.username, tiktok: tt,
+        items: lines().map((l) => ({ name: l.name, q: l.q, price: l.price, unit: l.unit || "" })),
+        total: total(), m_text: mText(), slip_url: pub.data.publicUrl, status: "pending"
+      });
+      if (ins.error) throw ins.error;
+      cart = {}; saveCart(); grid(); bar(); slipFile = null;
+      $("sheet").classList.remove("on"); openOrders();
+    } catch (e) {
+      ce.textContent = "ส่งไม่สำเร็จ: " + (e.message || e); ce.style.display = "block";
+      btn.disabled = false; btn.textContent = "ยืนยันคำสั่งซื้อ & ส่งสลิป";
+    }
+  }
+  $("go").addEventListener("click", () => { if (lines().length) openSheet(); });
+  $("close").addEventListener("click", () => $("sheet").classList.remove("on"));
+  $("sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") $("sheet").classList.remove("on"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("sheet").classList.remove("on"); closeAuth(); } });
+
+  // ---------- orders ----------
+  async function openOrders() {
+    if (!user) return;
+    $("ordersOv").classList.add("on");
+    $("ordersBody").innerHTML = '<div class="empty"><p>กำลังโหลด...</p></div>';
+    const { data, error } = await sb.from("orders").select("id,items,total,m_text,slip_url,status,tiktok,created_at").order("created_at", { ascending: false });
+    if (error) { $("ordersBody").innerHTML = '<div class="empty"><p>โหลดไม่สำเร็จ</p></div>'; return; }
+    $("ordersBody").innerHTML = data.length ? data.map((o) =>
+      '<div class="ocard"><div class="h"><span class="id">#' + o.id.slice(0, 8).toUpperCase() + '</span><span class="badge b-' + o.status + '">' + statusTH(o.status) + '</span><span class="dt">' + dt(o.created_at) + '</span></div>' +
+      '<div class="it">' + o.items.map((l) => esc(l.name) + " ×" + l.q).join(" · ") + (o.m_text ? " · " + esc(o.m_text) : "") + '</div>' +
+      '<div class="f"><span style="display:flex;align-items:center;gap:10px">' + (o.slip_url ? '<img class="slip" src="' + o.slip_url + '" onclick="NAY.lb(this.src)">' : "") + '<span class="t">' + baht(o.total) + '</span></span><span style="color:var(--mute);font-size:13px">TikTok ' + esc(o.tiktok || "-") + '</span></div></div>'
+    ).join("") : '<div class="empty"><span class="e">🧾</span><p>ยังไม่มีออเดอร์</p></div>';
+  }
+
+  // ---------- admin ----------
+  async function openAdmin() {
+    if (!user || user.role !== "admin") return;
+    $("adminOv").classList.add("on");
+    $("adminBody").innerHTML = '<div class="empty"><p>กำลังโหลด...</p></div>';
+    await renderAdmin();
+  }
+  async function renderAdmin() {
+    const [{ data: orders, error }, { count: members }] = await Promise.all([
+      sb.from("orders").select("id,username,tiktok,items,total,m_text,slip_url,status,created_at").order("created_at", { ascending: false }),
+      sb.from("profiles").select("id", { count: "exact", head: true })
+    ]);
+    if (error) { $("adminBody").innerHTML = '<div class="empty"><p>โหลดไม่สำเร็จ: ' + esc(error.message) + '</p></div>'; return; }
+    const pending = orders.filter((o) => o.status === "pending").length;
+    const revenue = orders.filter((o) => o.status === "approved").reduce((a, o) => a + o.total, 0);
+    $("adminBody").innerHTML =
+      '<div class="stats">' +
+      '<div class="stat"><div class="l">สมาชิก</div><div class="v acc">' + (members || 0) + '</div></div>' +
+      '<div class="stat"><div class="l">สลิปรอตรวจ</div><div class="v orange">' + pending + '</div></div>' +
+      '<div class="stat"><div class="l">ยอดขายที่อนุมัติ</div><div class="v green">' + baht(revenue) + '</div></div>' +
+      '<div class="stat"><div class="l">ออเดอร์ทั้งหมด</div><div class="v">' + orders.length + '</div></div></div>' +
+      (orders.length ? orders.map((o) =>
+        '<div class="arow">' + (o.slip_url ? '<img class="slip" src="' + o.slip_url + '" onclick="NAY.lb(this.src)">' : '<div class="slip" style="display:grid;place-items:center;color:var(--mute)">—</div>') +
+        '<div class="meta"><b>' + esc(o.username) + '</b> <span class="badge b-' + o.status + '">' + statusTH(o.status) + '</span><div class="sm">' + o.items.map((l) => esc(l.name) + "×" + l.q).join(", ") + '</div><div class="sm">TikTok ' + esc(o.tiktok || "-") + " · " + dt(o.created_at) + '</div></div>' +
+        '<span class="amt">' + baht(o.total) + '</span>' +
+        '<div class="act">' + (o.status === "pending" ? '<button class="ap" onclick="NAY.setStatus(\'' + o.id + '\',\'approved\')">✓ อนุมัติ</button><button class="rj" onclick="NAY.setStatus(\'' + o.id + '\',\'rejected\')">✕ ปฏิเสธ</button>' : "") + '</div></div>'
+      ).join("") : '<div class="empty"><span class="e">🧾</span><p>ยังไม่มีออเดอร์</p></div>');
+  }
+  async function setStatus(id, status) {
+    const { error } = await sb.from("orders").update({ status }).eq("id", id);
+    if (error) { alert("อัปเดตไม่สำเร็จ: " + error.message); return; }
+    renderAdmin();
+  }
+
+  function closeOv(id) { $(id).classList.remove("on"); }
+  function lb(src) { $("lbImg").src = src; $("lightbox").classList.add("on"); }
+
+  grid(); bar(); loadUser();
+
+  return { showAuth, closeAuth, logout, openOrders, openAdmin, setStatus, closeOv, lb };
+})();
+</script>
+</body>
+</html>
