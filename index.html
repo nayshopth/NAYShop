@@ -349,11 +349,15 @@ window.NAY = (function () {
       const path = user.id + "/" + Date.now() + "." + ext;
       const up = await sb.storage.from("slips").upload(path, slipFile, { contentType: slipFile.type });
       if (up.error) throw up.error;
-      const pub = sb.storage.from("slips").getPublicUrl(path);
+      // สลิปอยู่ใน bucket ส่วนตัว — สร้างลิงก์ชั่วคราว (2 ชม.) ให้ระบบตรวจสลิปดึงไปเช็ก
+      const signed = await sb.storage.from("slips").createSignedUrl(path, 7200);
       const ins = await sb.from("orders").insert({
         user_id: user.id, username: user.username, tiktok: tt,
         items: lines().map((l) => ({ name: l.name, q: l.q, price: l.price, unit: l.unit || "" })),
-        total: total(), m_text: mText(), slip_url: pub.data.publicUrl, status: "pending"
+        total: total(), m_text: mText(),
+        slip_path: path,
+        slip_url: signed.data ? signed.data.signedUrl : null,
+        status: "pending"
       });
       if (ins.error) throw ins.error;
       cart = {}; saveCart(); grid(); bar(); slipFile = null;
@@ -369,16 +373,25 @@ window.NAY = (function () {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("sheet").classList.remove("on"); closeAuth(); } });
 
   // ---------- orders ----------
+  // สร้างลิงก์ชั่วคราวสำหรับเปิดดูสลิป (bucket เป็นส่วนตัว)
+  async function slipSrc(o) {
+    let p = o.slip_path;
+    if (!p && o.slip_url) p = o.slip_url.replace(/^.*\/slips\//, "").split("?")[0];
+    if (!p) return "";
+    const r = await sb.storage.from("slips").createSignedUrl(p, 3600);
+    return (r && r.data && r.data.signedUrl) || "";
+  }
   async function openOrders() {
     if (!user) return;
     $("ordersOv").classList.add("on");
     $("ordersBody").innerHTML = '<div class="empty"><p>กำลังโหลด...</p></div>';
-    const { data, error } = await sb.from("orders").select("id,items,total,m_text,slip_url,status,tiktok,created_at").order("created_at", { ascending: false });
+    const { data, error } = await sb.from("orders").select("id,items,total,m_text,slip_url,slip_path,status,tiktok,created_at").order("created_at", { ascending: false });
     if (error) { $("ordersBody").innerHTML = '<div class="empty"><p>โหลดไม่สำเร็จ</p></div>'; return; }
-    $("ordersBody").innerHTML = data.length ? data.map((o) =>
+    const srcs = await Promise.all(data.map(slipSrc));
+    $("ordersBody").innerHTML = data.length ? data.map((o, i) =>
       '<div class="ocard"><div class="h"><span class="id">#' + o.id.slice(0, 8).toUpperCase() + '</span><span class="badge b-' + o.status + '">' + statusTH(o.status) + '</span><span class="dt">' + dt(o.created_at) + '</span></div>' +
       '<div class="it">' + o.items.map((l) => esc(l.name) + " ×" + l.q).join(" · ") + (o.m_text ? " · " + esc(o.m_text) : "") + '</div>' +
-      '<div class="f"><span style="display:flex;align-items:center;gap:10px">' + (o.slip_url ? '<img class="slip" src="' + o.slip_url + '" onclick="NAY.lb(this.src)">' : "") + '<span class="t">' + baht(o.total) + '</span></span><span style="color:var(--mute);font-size:13px">TikTok ' + esc(o.tiktok || "-") + '</span></div></div>'
+      '<div class="f"><span style="display:flex;align-items:center;gap:10px">' + (srcs[i] ? '<img class="slip" src="' + srcs[i] + '" onclick="NAY.lb(this.src)">' : "") + '<span class="t">' + baht(o.total) + '</span></span><span style="color:var(--mute);font-size:13px">TikTok ' + esc(o.tiktok || "-") + '</span></div></div>'
     ).join("") : '<div class="empty"><span class="e">🧾</span><p>ยังไม่มีออเดอร์</p></div>';
   }
 
@@ -391,20 +404,21 @@ window.NAY = (function () {
   }
   async function renderAdmin() {
     const [{ data: orders, error }, { count: members }] = await Promise.all([
-      sb.from("orders").select("id,username,tiktok,items,total,m_text,slip_url,status,created_at").order("created_at", { ascending: false }),
+      sb.from("orders").select("id,username,tiktok,items,total,m_text,slip_url,slip_path,status,created_at").order("created_at", { ascending: false }),
       sb.from("profiles").select("id", { count: "exact", head: true })
     ]);
     if (error) { $("adminBody").innerHTML = '<div class="empty"><p>โหลดไม่สำเร็จ: ' + esc(error.message) + '</p></div>'; return; }
     const pending = orders.filter((o) => o.status === "pending").length;
     const revenue = orders.filter((o) => o.status === "approved").reduce((a, o) => a + o.total, 0);
+    const srcs = await Promise.all(orders.map(slipSrc));
     $("adminBody").innerHTML =
       '<div class="stats">' +
       '<div class="stat"><div class="l">สมาชิก</div><div class="v acc">' + (members || 0) + '</div></div>' +
       '<div class="stat"><div class="l">สลิปรอตรวจ</div><div class="v orange">' + pending + '</div></div>' +
       '<div class="stat"><div class="l">ยอดขายที่อนุมัติ</div><div class="v green">' + baht(revenue) + '</div></div>' +
       '<div class="stat"><div class="l">ออเดอร์ทั้งหมด</div><div class="v">' + orders.length + '</div></div></div>' +
-      (orders.length ? orders.map((o) =>
-        '<div class="arow">' + (o.slip_url ? '<img class="slip" src="' + o.slip_url + '" onclick="NAY.lb(this.src)">' : '<div class="slip" style="display:grid;place-items:center;color:var(--mute)">—</div>') +
+      (orders.length ? orders.map((o, i) =>
+        '<div class="arow">' + (srcs[i] ? '<img class="slip" src="' + srcs[i] + '" onclick="NAY.lb(this.src)">' : '<div class="slip" style="display:grid;place-items:center;color:var(--mute)">—</div>') +
         '<div class="meta"><b>' + esc(o.username) + '</b> <span class="badge b-' + o.status + '">' + statusTH(o.status) + '</span><div class="sm">' + o.items.map((l) => esc(l.name) + "×" + l.q).join(", ") + '</div><div class="sm">TikTok ' + esc(o.tiktok || "-") + " · " + dt(o.created_at) + '</div></div>' +
         '<span class="amt">' + baht(o.total) + '</span>' +
         '<div class="act">' + (o.status === "pending" ? '<button class="ap" onclick="NAY.setStatus(\'' + o.id + '\',\'approved\')">✓ อนุมัติ</button><button class="rj" onclick="NAY.setStatus(\'' + o.id + '\',\'rejected\')">✕ ปฏิเสธ</button>' : "") + '</div></div>'
