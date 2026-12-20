@@ -232,7 +232,7 @@ window.NAY = (function () {
     const q = cart[it.id] || 0, u = it.unit ? " / " + it.unit : "";
     const art = it.img ? '<img' + (it.cover ? ' class="cover"' : "") + ' src="' + it.img + '" alt="' + esc(it.name) + '" onerror="this.style.display=\'none\'">' : '<img src="coin-m.png" alt="M" onerror="this.style.display=\'none\'">';
     return '<article class="item"><div class="art">' + art + '</div><div class="info"><h3>' + esc(it.name) + '</h3><p class="desc">' + esc(it.desc) + '</p></div><div class="row"><span class="price">' + baht(it.price) + "<small>" + u + "</small></span>" +
-      (q ? '<div class="qty"><button data-d="-1" data-id="' + it.id + '">−</button><input class="qin" type="text" inputmode="numeric" data-qid="' + it.id + '" value="' + q + '" aria-label="จำนวน" onfocus="this.select()"><button data-d="1" data-id="' + it.id + '">+</button></div>' : '<button class="add" data-d="1" data-id="' + it.id + '">ใส่ตะกร้า</button>') + "</div></article>";
+      (q ? '<div class="qty"><button data-d="-1" data-id="' + it.id + '">−</button><input class="qin" type="text" inputmode="numeric" pattern="[0-9]*" data-qid="' + it.id + '" value="' + q + '" aria-label="จำนวน"><button data-d="1" data-id="' + it.id + '">+</button></div>' : '<button class="add" data-d="1" data-id="' + it.id + '">ใส่ตะกร้า</button>') + "</div></article>";
   }
   function grid() {
     $("grid").innerHTML = CATS.map(function (c) {
@@ -241,10 +241,12 @@ window.NAY = (function () {
   }
   function bar() { const n = lines().reduce((a, l) => a + l.q, 0); $("cnt").textContent = n ? "ในตะกร้า " + n + " ชิ้น" : "ยังไม่มีสินค้าในตะกร้า"; $("tot").textContent = baht(total()); $("go").disabled = !n; }
   $("grid").addEventListener("click", function (e) { const b = e.target.closest("button[data-id]"); if (!b) return; const id = b.dataset.id; cart[id] = Math.max(0, (cart[id] || 0) + (+b.dataset.d)); if (!cart[id]) delete cart[id]; saveCart(); grid(); bar(); });
-  // พิมพ์จำนวนเองได้ (ไม่ต้องกด + ทีละอัน) — อัปเดตยอดทันที ไม่รีเฟรชการ์ดเพื่อให้พิมพ์ต่อได้
-  $("grid").addEventListener("input", function (e) { const inp = e.target.closest("input[data-qid]"); if (!inp) return; const id = inp.dataset.qid; const v = inp.value.replace(/[^0-9]/g, "").slice(0, 4); if (inp.value !== v) inp.value = v; const n = parseInt(v || "0", 10); if (n > 0) cart[id] = n; else delete cart[id]; saveCart(); bar(); });
-  // พอคลิกออกจากช่อง: ถ้าว่าง/0 กลับไปเป็นปุ่ม "ใส่ตะกร้า", ถ้ามีเลขก็จัดรูปให้เรียบร้อย
-  $("grid").addEventListener("change", function (e) { const inp = e.target.closest("input[data-qid]"); if (!inp) return; const id = inp.dataset.qid; if (cart[id]) { inp.value = String(cart[id]); } else { grid(); } bar(); });
+  // แตะช่อง: เคลียร์ให้พิมพ์ทับได้เลย (กันเมนู คัดลอก/เลือกทั้งหมด เด้ง และให้แป้นตัวเลขขึ้น)
+  $("grid").addEventListener("focusin", function (e) { const inp = e.target.closest("input[data-qid]"); if (!inp) return; inp.dataset.prev = inp.value || String(cart[inp.dataset.qid] || 1); inp.value = ""; });
+  // พิมพ์: รับเฉพาะตัวเลข อัปเดตยอดทันที (ไม่รีเฟรชการ์ด จะได้พิมพ์ต่อได้)
+  $("grid").addEventListener("input", function (e) { const inp = e.target.closest("input[data-qid]"); if (!inp) return; const id = inp.dataset.qid; const v = inp.value.replace(/[^0-9]/g, "").slice(0, 4); if (inp.value !== v) inp.value = v; const n = parseInt(v || "0", 10); if (n > 0) { cart[id] = n; saveCart(); bar(); } });
+  // ออกจากช่อง: มีเลข=ใช้เลขนั้น, ว่าง=คืนค่าเดิม (ไม่ลบทิ้ง)
+  $("grid").addEventListener("focusout", function (e) { const inp = e.target.closest("input[data-qid]"); if (!inp) return; const id = inp.dataset.qid; const n = parseInt((inp.value || "").replace(/[^0-9]/g, "") || "0", 10); if (n > 0) { cart[id] = n; } else { const p = parseInt(inp.dataset.prev || "0", 10); if (p > 0) cart[id] = p; else delete cart[id]; } saveCart(); if (cart[id]) inp.value = String(cart[id]); else grid(); bar(); });
 
   // ---------- account strip ----------
   function renderAcct() {
