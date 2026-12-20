@@ -192,10 +192,10 @@ window.NAY = (function () {
   const ITEMS = [
     { id: "m1", name: "1M", m: 1, desc: "เติมเข้า UID โดยตรง", price: 10, icon: "m" },
     { id: "m5", name: "5M", m: 5, desc: "เติมเข้า UID โดยตรง", price: 50, icon: "m" },
-    { id: "m10", name: "10M+1M", m: 10, desc: "ซื้อ 10M แถมฟรี 1M", price: 100, icon: "m" },
-    { id: "m20", name: "20M+2M", m: 20, desc: "ซื้อ 20M แถมฟรี 2M", price: 200, icon: "m" },
-    { id: "m50", name: "50M+5M", m: 50, desc: "ซื้อ 50M แถมฟรี 5M", price: 500, icon: "m" },
-    { id: "m100", name: "100M+10M", m: 100, desc: "ซื้อ 100M แถมฟรี 10M", price: 1000, icon: "m" },
+    { id: "m10", name: "10M+2M", m: 10, bonus: 2, desc: "ซื้อ 10M แถมฟรี 2M", price: 100, icon: "m" },
+    { id: "m20", name: "20M+4M", m: 20, bonus: 4, desc: "ซื้อ 20M แถมฟรี 4M", price: 200, icon: "m" },
+    { id: "m50", name: "50M+10M", m: 50, bonus: 10, desc: "ซื้อ 50M แถมฟรี 10M", price: 500, icon: "m" },
+    { id: "m100", name: "100M+20M", m: 100, bonus: 20, desc: "ซื้อ 100M แถมฟรี 20M", price: 1000, icon: "m" },
     { id: "rk1", cat: "rank", name: "ปั๊มแรงค์ทั่วไป (OP)", m: 0, unit: "ดาว", desc: "แรงค์ทั่วไป โหมด Operations · ดาวละ 7 บาท", price: 7, img: "rank-normal.png" },
     { id: "rk2", cat: "rank", name: "ปั๊มแรงค์ DF ขึ้นไป (OP)", m: 0, unit: "ดาว", desc: "แรงค์ Delta Force ขึ้นไป · ดาวละ 15 บาท", price: 15, img: "rank-df.png" },
     { id: "safe9", cat: "mission", name: "เซฟ 9", m: 0, desc: "ภารกิจเซฟ 9 · ร้านขอรหัสทางแชต TikTok", price: 1800, img: "safe9.png" },
@@ -209,7 +209,7 @@ window.NAY = (function () {
     { id: "fc-final-contact", cat: "mission", name: "Final Contact", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 70, img: "fc-final-contact.jpg" },
     { id: "fc-thrifty", cat: "mission", name: "Thrifty: Two Sides of One Coin", m: 0, desc: "Fate Contracts · ร้านขอรหัสทางแชต TikTok", price: 100, img: "fc-thrifty.jpg" }
   ];
-  const CATS = [["m", "เติม M", "ทุก 10M แถมฟรี 1M"], ["rank", "ปั๊มแรงค์", "คิดราคาต่อดาว · ร้านขอรหัสทางแชต TikTok"], ["mission", "ภารกิจ", "ร้านขอรหัสทางแชต TikTok"]];
+  const CATS = [["m", "เติม M", "แพ็ก 10M ขึ้นไป แถมฟรี 20%"], ["rank", "ปั๊มแรงค์", "คิดราคาต่อดาว · ร้านขอรหัสทางแชต TikTok"], ["mission", "ภารกิจ", "ร้านขอรหัสทางแชต TikTok"]];
   const $ = (id) => document.getElementById(id);
   const baht = (n) => "฿" + Number(n).toLocaleString("th-TH");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -225,7 +225,7 @@ window.NAY = (function () {
   function lines() { return ITEMS.filter((i) => cart[i.id]).map((i) => Object.assign({}, i, { q: cart[i.id] })); }
   function total() { return lines().reduce((a, l) => a + l.price * l.q, 0); }
   const mBuy = () => lines().reduce((a, l) => a + l.m * l.q, 0);
-  const mBonus = () => Math.floor(mBuy() / 10);
+  const mBonus = () => lines().reduce((a, l) => a + (l.bonus || 0) * l.q, 0);
   const mText = () => (!mBuy() ? "" : "ได้รับ " + mBuy() + "M" + (mBonus() ? " + แถม " + mBonus() + "M = " + (mBuy() + mBonus()) + "M" : ""));
 
   function card(it) {
