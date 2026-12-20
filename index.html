@@ -160,7 +160,7 @@ footer img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px 
 <div id="checkoutBody"></div>
 </div></div>
 
-<div class="ov" id="ordersOv"><div class="ov-top"><div class="wrap"><h2>ออเดอร์ของฉัน</h2><button class="x" onclick="NAY.closeOv('ordersOv')">✕</button></div></div><div class="wrap ov-body" id="ordersBody"></div></div>
+<div class="ov" id="ordersOv"><div class="ov-top"><div class="wrap"><h2>ประวัติการซื้อ</h2><button class="x" onclick="NAY.closeOv('ordersOv')">✕</button></div></div><div class="wrap ov-body" id="ordersBody"></div></div>
 <div class="ov" id="adminOv"><div class="ov-top"><div class="wrap"><h2>หลังบ้าน</h2><button class="x" onclick="NAY.closeOv('adminOv')">✕</button></div></div><div class="wrap ov-body" id="adminBody"></div></div>
 
 <div class="mbg" id="authBg"><div class="mcard" id="authCard"></div></div>
@@ -247,7 +247,7 @@ window.NAY = (function () {
     if (!user) { r.innerHTML = '<span style="display:inline-flex;gap:8px"><button onclick="NAY.showAuth(\'login\')">เข้าสู่ระบบ</button><button class="primary" onclick="NAY.showAuth(\'register\')">สมัครสมาชิก</button></span>'; return; }
     r.innerHTML = '<span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">' +
       (user.role === "admin" ? '<button onclick="NAY.openAdmin()">⚙ หลังบ้าน</button>' : "") +
-      '<button onclick="NAY.openOrders()">🧾 ออเดอร์</button>' +
+      '<button onclick="NAY.openOrders()">🧾 ประวัติการซื้อ</button>' +
       '<span class="who"><span class="av">👤</span><b>' + esc(user.username) + "</b></span>" +
       '<button onclick="NAY.logout()">ออกจากระบบ</button></span>';
   }
@@ -322,7 +322,7 @@ window.NAY = (function () {
       '<div><p style="font-weight:600;margin:0 0 8px">แนบสลิปโอนเงิน</p><div class="drop" id="drop"><span class="up">⬆️</span><p>ลากรูปสลิปมาวาง หรือกดเพื่อเลือกรูป</p><input type="file" id="file" accept="image/*" style="display:none"><img class="slip-prev" id="prev"></div></div>' +
       '<p class="req" id="cerr" style="display:none"></p>' +
       '<button class="btn-full" id="submit" disabled>ยืนยันคำสั่งซื้อ & ส่งสลิป</button>' +
-      '<p class="desc">ร้านจะตรวจสลิปแล้วส่งไอเทมให้ ติดตามสถานะได้ที่ "ออเดอร์"</p>';
+      '<p class="desc">ร้านจะตรวจสลิปแล้วส่งไอเทมให้ ติดตามสถานะได้ที่ "ประวัติการซื้อ"</p>';
     $("sheet").classList.add("on");
     const drop = $("drop"), file = $("file");
     drop.onclick = () => file.click();
@@ -387,12 +387,20 @@ window.NAY = (function () {
     $("ordersBody").innerHTML = '<div class="empty"><p>กำลังโหลด...</p></div>';
     const { data, error } = await sb.from("orders").select("id,items,total,m_text,slip_url,slip_path,status,tiktok,created_at").order("created_at", { ascending: false });
     if (error) { $("ordersBody").innerHTML = '<div class="empty"><p>โหลดไม่สำเร็จ</p></div>'; return; }
+    if (!data.length) { $("ordersBody").innerHTML = '<div class="empty"><span class="e">🧾</span><p>ยังไม่มีประวัติการซื้อ<br><span style="font-size:14px">เลือกไอเทมแล้วส่งสลิปได้เลย</span></p></div>'; return; }
     const srcs = await Promise.all(data.map(slipSrc));
-    $("ordersBody").innerHTML = data.length ? data.map((o, i) =>
+    const done = data.filter((o) => o.status === "approved");
+    const spent = done.reduce((a, o) => a + o.total, 0);
+    const summary =
+      '<div class="stats">' +
+      '<div class="stat"><div class="l">สั่งซื้อทั้งหมด</div><div class="v acc">' + data.length + ' ครั้ง</div></div>' +
+      '<div class="stat"><div class="l">สำเร็จแล้ว</div><div class="v green">' + done.length + ' ครั้ง</div></div>' +
+      '<div class="stat"><div class="l">ยอดซื้อสะสม</div><div class="v warm">' + baht(spent) + '</div></div></div>';
+    $("ordersBody").innerHTML = summary + data.map((o, i) =>
       '<div class="ocard"><div class="h"><span class="id">#' + o.id.slice(0, 8).toUpperCase() + '</span><span class="badge b-' + o.status + '">' + statusTH(o.status) + '</span><span class="dt">' + dt(o.created_at) + '</span></div>' +
       '<div class="it">' + o.items.map((l) => esc(l.name) + " ×" + l.q).join(" · ") + (o.m_text ? " · " + esc(o.m_text) : "") + '</div>' +
       '<div class="f"><span style="display:flex;align-items:center;gap:10px">' + (srcs[i] ? '<img class="slip" src="' + srcs[i] + '" onclick="NAY.lb(this.src)">' : "") + '<span class="t">' + baht(o.total) + '</span></span><span style="color:var(--mute);font-size:13px">TikTok ' + esc(o.tiktok || "-") + '</span></div></div>'
-    ).join("") : '<div class="empty"><span class="e">🧾</span><p>ยังไม่มีออเดอร์</p></div>';
+    ).join("");
   }
 
   // ---------- admin ----------
